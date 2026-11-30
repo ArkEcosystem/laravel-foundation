@@ -64,7 +64,7 @@
 
 <section class="mx-auto w-full max-w-5xl space-y-8 px-8 pb-8 md:px-10">
     <article class="article-content documentation-content">
-        @markdown ($article->body)
+        {!! $article->renderedBody() !!}
     </article>
 
     <div
