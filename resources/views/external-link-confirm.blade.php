@@ -105,7 +105,8 @@
 
                     e.stopPropagation();
 
-                    Livewire.dispatch('openModal', ['external-link-confirm', link.getAttribute('href')]);
+                    Livewire.dispatch('openModal', ['external-link-confirm', link.getAttribute(
+                        'href')]);
                 };
 
                 link.addEventListener("auxclick", (event) => {
