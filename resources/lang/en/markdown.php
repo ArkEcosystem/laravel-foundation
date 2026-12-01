@@ -98,7 +98,7 @@ return [
                     'info'    => 'Info',
                     'success' => 'Success',
                     'warning' => 'Warning',
-                    'danger'  => 'Danger',
+                    'error'   => 'Error',
                 ],
                 'text'  => 'Alert text',
             ],

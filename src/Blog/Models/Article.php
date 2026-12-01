@@ -6,6 +6,7 @@ namespace ARKEcosystem\Foundation\Blog\Models;
 
 use ARKEcosystem\Foundation\Blog\Enums\Category;
 use ARKEcosystem\Foundation\Blog\Models\Factories\ArticleFactory;
+use ARKEcosystem\Foundation\Blog\Support\ArticleBody;
 use ARKEcosystem\Foundation\CommonMark\Facades\Markdown;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -53,6 +54,11 @@ final class Article extends Model implements HasMedia
         }
 
         return $excerpt;
+    }
+
+    public function renderedBody() : string
+    {
+        return ArticleBody::render($this->body);
     }
 
     public function getReadingTimeAttribute() : int

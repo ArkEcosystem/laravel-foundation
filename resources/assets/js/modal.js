@@ -173,13 +173,19 @@ const Modal = {
                 const scrollable = this.getScrollable();
 
                 if (this.name) {
-                    Livewire.on("openModal", (modalName, ...options) => {
+                    // Livewire passes the event params as a single argument and wraps a
+                    // string param in an array, e.g. `["modalName", ...options]`.
+                    Livewire.on("openModal", (params) => {
+                        const [modalName, ...options] = [].concat(params);
+
                         if (this.name === modalName) {
                             this.show(options);
                         }
                     });
 
-                    Livewire.on("closeModal", (modalName) => {
+                    Livewire.on("closeModal", (params) => {
+                        const [modalName] = [].concat(params);
+
                         if (this.name === modalName) {
                             this.hide();
                         }
