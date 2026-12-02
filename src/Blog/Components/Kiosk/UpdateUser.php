@@ -7,7 +7,6 @@ namespace ARKEcosystem\Foundation\Blog\Components\Kiosk;
 use ARKEcosystem\Foundation\Blog\Models\User;
 use ARKEcosystem\Foundation\UserInterface\Components\Concerns\HandleToast;
 use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -58,9 +57,7 @@ final class UpdateUser extends Component
         ]);
 
         if ($this->state['photo'] !== null && $this->state['photo'] !== '') {
-            $uploadedFile = $this->state['photo'];
-            $uploadedFile = new UploadedFile($uploadedFile->path(), $uploadedFile->getClientOriginalName());
-            $this->user->addMedia($uploadedFile)->toMediaCollection('photo');
+            $this->user->addMedia($this->state['photo'])->toMediaCollection('photo');
         }
 
         $this->toast('The user has been updated.');

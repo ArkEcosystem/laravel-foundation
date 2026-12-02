@@ -9,7 +9,6 @@ use ARKEcosystem\Foundation\Blog\Models\Article;
 use ARKEcosystem\Foundation\Support\Timezone;
 use ARKEcosystem\Foundation\UserInterface\Components\Concerns\HandleToast;
 use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -57,9 +56,7 @@ final class CreateArticle extends Component
 
         $article = Article::create(Arr::except($this->state, ['banner']));
 
-        $uploadedFile = $this->state['banner'];
-        $uploadedFile = new UploadedFile($uploadedFile->path(), $uploadedFile->getClientOriginalName());
-        $article->addMedia($uploadedFile)->toMediaCollection('banner');
+        $article->addMedia($this->state['banner'])->toMediaCollection('banner');
 
         $this->redirectRoute('kiosk.article', $article);
     }

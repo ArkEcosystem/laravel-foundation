@@ -7,7 +7,6 @@ namespace ARKEcosystem\Foundation\Blog\Components\Kiosk;
 use ARKEcosystem\Foundation\Blog\Models\User;
 use ARKEcosystem\Foundation\UserInterface\Components\Concerns\HandleToast;
 use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -44,9 +43,7 @@ final class CreateUser extends Component
             'password' => Hash::make($this->state['password']),
         ]);
 
-        $uploadedFile = $this->state['photo'];
-        $uploadedFile = new UploadedFile($uploadedFile->path(), $uploadedFile->getClientOriginalName());
-        $user->addMedia($uploadedFile)->toMediaCollection('photo');
+        $user->addMedia($this->state['photo'])->toMediaCollection('photo');
 
         $this->redirectRoute('kiosk.users');
     }
