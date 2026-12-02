@@ -11,7 +11,6 @@ use ARKEcosystem\Foundation\Support\Timezone;
 use ARKEcosystem\Foundation\UserInterface\Components\Concerns\HandleToast;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -79,9 +78,7 @@ final class UpdateArticle extends Component
         $this->article->update(Arr::except($this->state, ['banner']));
 
         if ($this->state['banner'] !== null && $this->state['banner'] !== '') {
-            $uploadedFile = $this->state['banner'];
-            $uploadedFile = new UploadedFile($uploadedFile->path(), $uploadedFile->getClientOriginalName());
-            $this->article->addMedia($uploadedFile)->toMediaCollection('banner');
+            $this->article->addMedia($this->state['banner'])->toMediaCollection('banner');
         }
 
         $this->toast('The article has been updated.');
