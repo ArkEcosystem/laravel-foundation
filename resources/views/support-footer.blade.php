@@ -8,7 +8,8 @@
     'backgroundColor' => 'bg-theme-secondary-900',
     'borderColor' => 'border-theme-secondary-800',
     'sendEmailClass' => 'button-primary',
-    'outlineButtonClass' => 'border-theme-turquoise-700 hover:border-theme-turquoise-600 hover:bg-theme-turquoise-600 hover:text-white', // Colors of the "Documentation" and "Copy" buttons...
+    'outlineButtonClass' =>
+        'border-theme-turquoise-700 hover:border-theme-turquoise-600 hover:bg-theme-turquoise-600 hover:text-white', // Colors of the "Documentation" and "Copy" buttons...
 ])
 
 <section {{ $attributes->class($backgroundColor) }}>
@@ -64,11 +65,10 @@
                         <span class="truncate text-lg font-semibold leading-[21px]">{{ $email }}</span>
                     </div>
 
-                    <x-ark-clipboard :value="$email" :tooltip-content="trans('ui::pages.support-footer.copied')" :no-styling="true"
-                        :class="\Illuminate\Support\Arr::toCssClasses([
-                            'transition-default inline-flex items-center justify-center gap-2 rounded p-1 font-semibold leading-5 text-theme-secondary-50 sm:border sm:px-4 sm:py-1.5',
-                            $outlineButtonClass,
-                        ])">
+                    <x-ark-clipboard :value="$email" :tooltip-content="trans('ui::pages.support-footer.copied')" :no-styling="true" :class="\Illuminate\Support\Arr::toCssClasses([
+                        'transition-default inline-flex items-center justify-center gap-2 rounded p-1 font-semibold leading-5 text-theme-secondary-50 sm:border sm:px-4 sm:py-1.5',
+                        $outlineButtonClass,
+                    ])">
                         <span class="sr-only sm:not-sr-only">@lang('ui::pages.support-footer.copy')</span>
                     </x-ark-clipboard>
                 </div>
