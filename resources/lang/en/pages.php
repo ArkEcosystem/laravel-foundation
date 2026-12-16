@@ -108,4 +108,16 @@ return [
         'rights'         => 'All rights reserved',
         'made_with_love' => 'Made with ♥ by',
     ],
+
+    'support-footer'     => [
+        'help_title'          => 'Let Us Help!',
+        'help_description'    => 'Whether you want to learn more, need help, or just want to say Hello, get in touch and a member of the team will follow up with you.',
+        'documentation'       => 'Documentation',
+        'support_title'       => 'Additional Support',
+        'support_description' => 'Need more help? You can contact our support team and we can work on resolving your issue directly.',
+        'copy'                => 'Copy',
+        'copied'              => 'Copied!',
+        'send_email'          => 'Send Email',
+        'send_email_hint'     => 'Opens your default email app.',
+    ],
 ];

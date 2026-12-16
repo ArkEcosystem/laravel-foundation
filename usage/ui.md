@@ -874,6 +874,33 @@ Add the following snippet to your `urls.php` lang file:
 'youtube'  => 'https://youtube.ark.io/',
 ```
 
+### Support Footer
+
+A "Let Us Help" / "Additional Support" section, placed above `x-ark-footer`. It shows an optional documentation link and a support email with copy and "Send Email" buttons. The cards stack from the `sm` breakpoint and sit side by side from `lg`; below `sm` the layout is flat.
+
+```blade
+<x-ark-support-footer
+    email="support@example.com"
+    :documentation-url="trans('ui::urls.documentation')"
+/>
+```
+
+Two slots allow custom content. The default slot is rendered in the "Let Us Help" card, under the documentation button. The `bottom` slot adds a section at the bottom of that card, separated by a border; its content, layout and padding are entirely up to the caller, and attributes given to the slot are merged onto its wrapper:
+
+```blade
+<x-ark-support-footer email="support@example.com">
+    <a href="/careers" class="link">Careers</a>
+
+    <x-slot:bottom class="flex items-center justify-between sm:px-6 sm:py-5">
+        <span>An Ecosystem of Developers</span>
+
+        <x-app-partner-logos />
+    </x-slot:bottom>
+</x-ark-support-footer>
+```
+
+Texts default to the `ui::pages.support-footer` translations and can be replaced with `help-title`, `help-description`, `support-title` and `support-description`. Colors can be adjusted with `background-color`, `border-color`, `send-email-class`, and `outline-button-class` for the "Documentation" and "Copy" buttons.
+
 ### Page Layout
 
 There are 2 primary layout components, `x-ark-pages-includes-layout-head` and `x-ark-pages-includes-layout-body`. These provide the standard needed for all our projects, such as fonts, footers, toast includes, etc. Examples of these can be found in [examples/ui.md](../examples/ui.md)

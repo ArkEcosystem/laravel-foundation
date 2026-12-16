@@ -286,6 +286,7 @@ class UserInterfaceServiceProvider extends ServiceProvider
             $blade->component('ark::flash', 'ark-flash');
             $blade->component('ark::footer', 'ark-footer');
             $blade->component('ark::extended-footer', 'ark-extended-footer');
+            $blade->component('ark::support-footer', 'ark-support-footer');
             $blade->component('ark::gradient-text', 'ark-gradient-text');
             $blade->component('ark::horizontal-divider', 'ark-horizontal-divider');
             $blade->component('ark::icon', 'ark-icon');
