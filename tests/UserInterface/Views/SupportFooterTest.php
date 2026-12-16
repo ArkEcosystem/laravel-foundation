@@ -36,12 +36,12 @@ it('should render the bottom slot with its attributes', function (): void {
     $this
         ->blade('<x-ark-support-footer email="support@example.com"><x-slot:bottom class="unicorn-bottom"><span>Partners</span></x-slot:bottom></x-ark-support-footer>')
         ->assertSeeHtml('<span>Partners</span>')
-        ->assertSeeHtml('class="sm:border-t sm:px-6 sm:py-5 border-theme-secondary-800 unicorn-bottom"')
+        ->assertSeeHtml('class="sm:border-t border-theme-secondary-800 unicorn-bottom"')
         ->assertSeeHtml('border-dashed');
 });
 
 it('should allow overriding texts and colors', function (): void {
-    $this
+    $view = $this
         ->blade('<x-ark-support-footer
             email="support@example.com"
             help-title="Custom Help"
@@ -49,10 +49,15 @@ it('should allow overriding texts and colors', function (): void {
             background-color="bg-unicorn"
             border-color="border-unicorn"
             send-email-class="button-unicorn"
+            documentation-url="https://docs.example.com"
+            outline-button-class="border-unicorn-outline"
         />')
         ->assertSee('Custom Help')
         ->assertSee('Custom help description')
         ->assertSeeHtml('bg-unicorn')
         ->assertSeeHtml('border-unicorn')
-        ->assertSeeHtml('class="button-unicorn w-full text-center"');
+        ->assertSeeHtml('class="button-unicorn w-full text-center"')
+        ->assertDontSeeHtml('border-theme-turquoise-700');
+
+    expect(substr_count((string) $view, 'border-unicorn-outline'))->toBe(2);
 });

@@ -885,13 +885,13 @@ A "Let Us Help" / "Additional Support" section, placed above `x-ark-footer`. It 
 />
 ```
 
-Two slots allow custom content. The default slot is rendered in the "Let Us Help" card, under the documentation button. The `bottom` slot adds a section at the bottom of that card, separated by a border; its content and layout are entirely up to the caller, and attributes given to the slot are merged onto its wrapper:
+Two slots allow custom content. The default slot is rendered in the "Let Us Help" card, under the documentation button. The `bottom` slot adds a section at the bottom of that card, separated by a border; its content, layout and padding are entirely up to the caller, and attributes given to the slot are merged onto its wrapper:
 
 ```blade
 <x-ark-support-footer email="support@example.com">
     <a href="/careers" class="link">Careers</a>
 
-    <x-slot:bottom class="flex items-center justify-between">
+    <x-slot:bottom class="flex items-center justify-between sm:px-6 sm:py-5">
         <span>An Ecosystem of Developers</span>
 
         <x-app-partner-logos />
@@ -899,7 +899,7 @@ Two slots allow custom content. The default slot is rendered in the "Let Us Help
 </x-ark-support-footer>
 ```
 
-Texts default to the `ui::pages.support-footer` translations and can be replaced with `help-title`, `help-description`, `support-title` and `support-description`. Colors can be adjusted with `background-color`, `border-color` and `send-email-class`.
+Texts default to the `ui::pages.support-footer` translations and can be replaced with `help-title`, `help-description`, `support-title` and `support-description`. Colors can be adjusted with `background-color`, `border-color`, `send-email-class`, and `outline-button-class` for the "Documentation" and "Copy" buttons.
 
 ### Page Layout
 

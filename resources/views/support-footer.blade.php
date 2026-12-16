@@ -8,12 +8,8 @@
     'backgroundColor' => 'bg-theme-secondary-900',
     'borderColor' => 'border-theme-secondary-800',
     'sendEmailClass' => 'button-primary',
+    'outlineButtonClass' => 'border-theme-turquoise-700 hover:border-theme-turquoise-600 hover:bg-theme-turquoise-600 hover:text-white', // Colors of the "Documentation" and "Copy" buttons...
 ])
-
-@php
-    $outlineButton =
-        'inline-flex items-center justify-center rounded border border-theme-turquoise-700 transition-default hover:border-theme-turquoise-600 hover:bg-theme-turquoise-600 hover:text-white';
-@endphp
 
 <section {{ $attributes->class($backgroundColor) }}>
     <div class="mx-auto flex max-w-7xl flex-col sm:gap-3 sm:p-8 md:px-10 md:py-12 lg:flex-row">
@@ -29,8 +25,10 @@
                 </div>
 
                 @if ($documentationUrl)
-                    <a href="{{ $documentationUrl }}" target="_blank" rel="noopener"
-                        class="{{ $outlineButton }} w-full px-5 py-3 font-semibold leading-5 text-white sm:w-auto">
+                    <a href="{{ $documentationUrl }}" target="_blank" rel="noopener" @class([
+                        'transition-default inline-flex w-full items-center justify-center rounded border px-5 py-3 font-semibold leading-5 text-white sm:w-auto',
+                        $outlineButtonClass,
+                    ])>
                         @lang('ui::pages.support-footer.documentation')
                     </a>
                 @endif
@@ -41,7 +39,7 @@
             @if (isset($bottom) && $bottom->isNotEmpty())
                 <div @class(['my-6 border-t border-dashed sm:hidden', $borderColor])></div>
 
-                <div {{ $bottom->attributes->class(['sm:border-t sm:px-6 sm:py-5', $borderColor]) }}>
+                <div {{ $bottom->attributes->class(['sm:border-t', $borderColor]) }}>
                     {{ $bottom }}
                 </div>
             @endif
@@ -67,7 +65,10 @@
                     </div>
 
                     <x-ark-clipboard :value="$email" :tooltip-content="trans('ui::pages.support-footer.copied')" :no-styling="true"
-                        class="transition-default inline-flex items-center justify-center gap-2 rounded p-1 font-semibold leading-5 text-theme-secondary-50 hover:bg-theme-turquoise-600 hover:text-white sm:border sm:border-theme-turquoise-700 sm:px-4 sm:py-1.5 sm:hover:border-theme-turquoise-600">
+                        :class="\Illuminate\Support\Arr::toCssClasses([
+                            'transition-default inline-flex items-center justify-center gap-2 rounded p-1 font-semibold leading-5 text-theme-secondary-50 sm:border sm:px-4 sm:py-1.5',
+                            $outlineButtonClass,
+                        ])">
                         <span class="sr-only sm:not-sr-only">@lang('ui::pages.support-footer.copy')</span>
                     </x-ark-clipboard>
                 </div>
