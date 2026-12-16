@@ -67,7 +67,7 @@
                     </div>
 
                     <x-ark-clipboard :value="$email" :tooltip-content="trans('ui::pages.support-footer.copied')" :no-styling="true"
-                        class="inline-flex items-center justify-center gap-2 rounded p-1 font-semibold leading-5 text-theme-secondary-50 transition-default hover:bg-theme-turquoise-600 hover:text-white sm:border sm:border-theme-turquoise-700 sm:px-4 sm:py-1.5 sm:hover:border-theme-turquoise-600">
+                        class="transition-default inline-flex items-center justify-center gap-2 rounded p-1 font-semibold leading-5 text-theme-secondary-50 hover:bg-theme-turquoise-600 hover:text-white sm:border sm:border-theme-turquoise-700 sm:px-4 sm:py-1.5 sm:hover:border-theme-turquoise-600">
                         <span class="sr-only sm:not-sr-only">@lang('ui::pages.support-footer.copy')</span>
                     </x-ark-clipboard>
                 </div>
