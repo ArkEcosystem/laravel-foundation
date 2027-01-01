@@ -170,8 +170,8 @@ importers:
         specifier: sindresorhus/slugify
         version: https://codeload.github.com/sindresorhus/slugify/tar.gz/4355e631a6982411003ccd6e54f25376e2541c61
       prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
+        specifier: ^3.10.3
+        version: 3.10.3
     devDependencies:
       '@shufo/prettier-plugin-blade':
         specifier: ^1.16.3
@@ -833,8 +833,8 @@ packages:
     resolution: {integrity: sha512-RRuzqDtt5Y9h3quz5hWhK+TPnsmVs6WwSU6LkJMeY4HstUEDuYTG8UJSdawMRzmzAtV+KEoG8N3Qg2qLy5vM/A==}
     engines: {node: ^10 || ^12 || >=14}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -1034,11 +1034,11 @@ snapshots:
 
   '@popperjs/core@2.11.8': {}
 
-  '@prettier/plugin-php@0.25.0(prettier@3.10.1)':
+  '@prettier/plugin-php@0.25.0(prettier@3.10.3)':
     dependencies:
       linguist-languages: 8.2.0
       php-parser: 3.5.0
-      prettier: 3.10.1
+      prettier: 3.10.3
 
   '@shufo/prettier-plugin-blade@1.16.3':
     dependencies:
@@ -1169,7 +1169,7 @@ snapshots:
 
   blade-formatter@1.44.6:
     dependencies:
-      '@prettier/plugin-php': 0.25.0(prettier@3.10.1)
+      '@prettier/plugin-php': 0.25.0(prettier@3.10.3)
       '@shufo/tailwindcss-class-sorter': 3.0.1
       aigle: 1.14.1
       ajv: 8.20.0
@@ -1183,7 +1183,7 @@ snapshots:
       js-beautify: 2.0.3
       lodash: 4.18.1
       php-parser: 3.7.0
-      prettier: 3.10.1
+      prettier: 3.10.3
       string-replace-async: 2.0.0
       tailwindcss: 3.4.19
       vscode-oniguruma: 1.7.0
@@ -1540,7 +1540,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
-  prettier@3.10.1: {}
+  prettier@3.10.3: {}
 
   prettier@3.9.10: {}
 
